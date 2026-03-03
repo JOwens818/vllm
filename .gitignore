@@ -1,0 +1,7 @@
+.env
+.generated/
+certs/**
+!certs/.gitkeep
+!certs/ca/.gitkeep
+!certs/server/.gitkeep
+*.log
