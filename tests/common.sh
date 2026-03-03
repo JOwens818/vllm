@@ -14,9 +14,9 @@ else
 fi
 
 : "${VLLM_API_KEY:?VLLM_API_KEY is required}"
-: "${VLLM_HOST_BIND:=127.0.0.1}"
+: "${VLLM_HOST_BIND:=0.0.0.0}"
 : "${VLLM_HOST_PORT:=8000}"
-: "${PROXY_HTTPS_PORT:=443}"
+: "${PROXY_HTTPS_PORT:=8443}"
 : "${VLLM_PUBLIC_FQDN:?VLLM_PUBLIC_FQDN is required}"
 : "${VLLM_MODEL:?VLLM_MODEL is required}"
 
