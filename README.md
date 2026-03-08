@@ -23,6 +23,28 @@ This repo also auto-sets `LD_LIBRARY_PATH` for Podman launches to prefer host
 driver libraries and avoid CUDA Error 803. You can override via
 `VLLM_LD_LIBRARY_PATH` in `.env`.
 
+## Hardware Backends
+
+The default configuration is NVIDIA-oriented:
+
+- `VLLM_IMAGE=docker.io/vllm/vllm-openai:latest`
+- Auto GPU args (`--gpus all` on Docker, `nvidia.com/gpu=all` on Podman)
+
+The HTTPS proxy is GPU-agnostic; only the `vLLM` container settings are
+hardware-specific.
+
+For AMD Strix Halo / Ryzen AI MAX systems (Ubuntu + unified memory), use ROCm:
+
+```bash
+VLLM_IMAGE=vllm/vllm-openai-rocm:latest
+CONTAINER_GPU_ARGS=--group-add=video --cap-add=SYS_PTRACE --security-opt=seccomp=unconfined --device=/dev/kfd --device=/dev/dri --ipc=host
+```
+
+Notes:
+- ROCm support depends on your exact kernel/ROCm stack for Strix Halo.
+- If GPU acceleration is unavailable, vLLM can run on CPU, but performance is
+  much lower for large models.
+
 ## Quickstart
 
 1. Copy env template:
