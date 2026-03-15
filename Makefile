@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: gen-ca gen-server-cert install-certs rotate-server-cert start-vllm stop-vllm start-proxy stop-proxy start stop status health logs test test-local test-https-models test-auth test-chat
+.PHONY: gen-ca gen-server-cert install-certs rotate-server-cert start-vllm stop-vllm start-proxy stop-proxy start stop status health logs metrics metrics-summary test test-local test-https-models test-auth test-chat
 
 gen-ca:
 	./scripts/gen-ca.sh
@@ -38,6 +38,12 @@ health:
 
 logs:
 	./scripts/logs.sh
+
+metrics:
+	./scripts/metrics.sh
+
+metrics-summary:
+	./scripts/metrics-summary.sh
 
 test:
 	./tests/test-all.sh

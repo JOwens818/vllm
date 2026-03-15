@@ -90,6 +90,8 @@ make health
 ```bash
 make status
 make logs
+make metrics
+make metrics-summary
 make stop
 make rotate-server-cert
 make install-certs
